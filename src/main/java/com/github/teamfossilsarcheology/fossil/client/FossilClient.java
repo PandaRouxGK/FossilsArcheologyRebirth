@@ -147,6 +147,11 @@ public final class FossilClient implements ClientModInitializer {
                 }
             });
         }
+        // GeckoLib 5.6 does not apply vanilla's baby scale (0.5) to its model.
+        @Override public void scaleModelForRender(com.geckolib.renderer.base.RenderPassInfo<LivingEntityRenderState> pass, float widthScale, float heightScale) {
+            float ageScale = pass.renderState().ageScale;
+            super.scaleModelForRender(pass, widthScale * ageScale, heightScale * ageScale);
+        }
     }
     private static void hideMissingBones(com.geckolib.cache.model.GeoBone[] bones, com.geckolib.renderer.base.BoneSnapshots snapshots, int mask) {
         for (var bone : bones) {
