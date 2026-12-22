@@ -8,39 +8,114 @@ import com.github.teamfossilsarcheology.fossil.NativeAnimals;
 import com.github.teamfossilsarcheology.fossil.NativeAnimal;
 import com.github.teamfossilsarcheology.fossil.AnimalSpecies;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.HorseRenderState;
 import net.minecraft.client.renderer.entity.AbstractHorseRenderer;
 import net.minecraft.client.model.animal.equine.HorseModel;
 import net.minecraft.client.model.animal.equine.BabyHorseModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public final class FossilClient implements ClientModInitializer {
     private static final com.geckolib.constant.dataticket.DataTicket<Integer> DISPLAY_BONES = com.geckolib.constant.dataticket.DataTicket.create("fossil:display_bones", Integer.class);
     private static final com.geckolib.constant.dataticket.DataTicket<float[]> FLIGHT_ATTITUDE = com.geckolib.constant.dataticket.DataTicket.create("fossil:flight_attitude", float[].class);
+
+    // 26.4 fills the renderer and menu screen registries from vanilla bootstrap. Registrations made
+    // during client mod init are queued and flushed by the bootstrap mixins (or added at once if the
+    // bootstrap already ran).
+    private static final Map<EntityType<?>, EntityRendererProvider<?>> PENDING_ENTITY_RENDERERS = new LinkedHashMap<>();
+    private static final Map<MenuType<?>, MenuScreens.ScreenConstructor<?, ?>> PENDING_MENU_SCREENS = new LinkedHashMap<>();
+    private static WritableRegistry<EntityRendererProvider<?>> ENTITY_RENDERER_REGISTRY;
+    private static WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> MENU_SCREEN_REGISTRY;
+
     @Override public void onInitializeClient() {
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.github.teamfossilsarcheology.fossil.DinopediaPayload.TYPE, (payload, context) -> context.client().gui.setScreen(new DinopediaScreen(payload.text())));
-        EntityRendererRegistry.register(com.github.teamfossilsarcheology.fossil.AnimalPart.TYPE, net.minecraft.client.renderer.entity.NoopRenderer::new);
-        com.github.teamfossilsarcheology.fossil.NativeMachineMenu.TYPES.values().forEach(type -> net.minecraft.client.gui.screens.MenuScreens.register(type, NativeMachineScreen::new));
-        NativeAnimals.TYPES.forEach((name, type) -> EntityRendererRegistry.register(type,
+        entityRenderer(com.github.teamfossilsarcheology.fossil.AnimalPart.TYPE, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        com.github.teamfossilsarcheology.fossil.NativeMachineMenu.TYPES.values().forEach(type -> menuScreen(type, NativeMachineScreen::new));
+        NativeAnimals.TYPES.forEach((name, type) -> entityRenderer(type,
                 context -> new AnimalRenderer(context, NativeAnimals.profile(type))));
-        NativeAnimals.DISPLAYS.forEach((name, type) -> EntityRendererRegistry.register(type, context -> new AnimalRenderer(context, NativeAnimals.profile(type), true)));
-        EntityRendererRegistry.register(NativeAnimals.QUAGGA, QuaggaRenderer::new);
-        EntityRendererRegistry.register(com.github.teamfossilsarcheology.fossil.NativeHostiles.ANU, context -> new NativeBruteRenderer(context, "anu_boss"));
-        EntityRendererRegistry.register(com.github.teamfossilsarcheology.fossil.NativeHostiles.SENTRY, context -> new NativeBruteRenderer(context, "sentry_piglin"));
-        EntityRendererRegistry.register(com.github.teamfossilsarcheology.fossil.NativeHostiles.TAR_SLIME, context -> new net.minecraft.client.renderer.entity.SlimeRenderer(context) {
+        NativeAnimals.DISPLAYS.forEach((name, type) -> entityRenderer(type, context -> new AnimalRenderer(context, NativeAnimals.profile(type), true)));
+        entityRenderer(NativeAnimals.QUAGGA, QuaggaRenderer::new);
+        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.ANU, context -> new NativeBruteRenderer(context, "anu_boss"));
+        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.SENTRY, context -> new NativeBruteRenderer(context, "sentry_piglin"));
+        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.TAR_SLIME, context -> new net.minecraft.client.renderer.entity.SlimeRenderer(context) {
             @Override public Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.SlimeRenderState state) { return ModContent.id("textures/entity/tar_slime.png"); }
         });
-        EntityRendererRegistry.register(com.github.teamfossilsarcheology.fossil.NativeHostiles.FAILURE, context -> new GeoEntityRenderer<>(context, new GeoModel<com.github.teamfossilsarcheology.fossil.NativeFailure>() {
+        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.FAILURE, context -> new GeoEntityRenderer<>(context, new GeoModel<com.github.teamfossilsarcheology.fossil.NativeFailure>() {
             @Override public Identifier getModelResource(GeoRenderState state) { return ModContent.id("entity/failuresaurus_theropod"); }
             @Override public Identifier getTextureResource(GeoRenderState state) { return ModContent.id("textures/entity/failuresaurus/failuresaurus_theropod.png"); }
             @Override public Identifier getAnimationResource(com.github.teamfossilsarcheology.fossil.NativeFailure entity) { return ModContent.id("failuresaurus_theropod"); }
         }));
     }
+
+    public static <T extends Entity> void entityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+        PENDING_ENTITY_RENDERERS.put(type, provider);
+        if (ENTITY_RENDERER_REGISTRY != null) registerEntityRenderer(ENTITY_RENDERER_REGISTRY, type, provider);
+    }
+
+    /** 26.4 refuses one provider instance under two keys, so every key gets its own delegate object. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static EntityRendererProvider<?> freshEntityRenderer(EntityRendererProvider<?> provider) {
+        EntityRendererProvider raw = provider;
+        return new EntityRendererProvider() {
+            @Override public net.minecraft.client.renderer.entity.EntityRenderer create(EntityRendererProvider.Context context) {
+                return raw.create(context);
+            }
+        };
+    }
+
+    private static void registerEntityRenderer(WritableRegistry<EntityRendererProvider<?>> registry, EntityType<?> type, EntityRendererProvider<?> provider) {
+        Registry.register(registry, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type)), freshEntityRenderer(provider));
+    }
+
+    public static void bootstrapEntityRenderers(WritableRegistry<EntityRendererProvider<?>> registry) {
+        ENTITY_RENDERER_REGISTRY = registry;
+        PENDING_ENTITY_RENDERERS.forEach((type, provider) -> registerEntityRenderer(registry, type, provider));
+    }
+
+    public static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void menuScreen(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
+        PENDING_MENU_SCREENS.put(type, constructor);
+        if (MENU_SCREEN_REGISTRY != null) registerMenuScreen(MENU_SCREEN_REGISTRY, type, constructor);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static MenuScreens.ScreenConstructor<?, ?> freshMenuScreen(MenuScreens.ScreenConstructor<?, ?> constructor) {
+        MenuScreens.ScreenConstructor raw = constructor;
+        return new MenuScreens.ScreenConstructor() {
+            @Override public Screen create(AbstractContainerMenu menu, Inventory inventory, Component title) {
+                return raw.create(menu, inventory, title);
+            }
+        };
+    }
+
+    private static void registerMenuScreen(WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> registry, MenuType<?> type, MenuScreens.ScreenConstructor<?, ?> constructor) {
+        Registry.register(registry, ResourceKey.create(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type)), freshMenuScreen(constructor));
+    }
+
+    public static void bootstrapMenuScreens(WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> registry) {
+        MENU_SCREEN_REGISTRY = registry;
+        PENDING_MENU_SCREENS.forEach((type, constructor) -> registerMenuScreen(registry, type, constructor));
+    }
+
     private static final class NativeBruteRenderer extends net.minecraft.client.renderer.entity.PiglinRenderer {
         private final String name;
         NativeBruteRenderer(EntityRendererProvider.Context context, String name) { super(context, ModelLayers.PIGLIN_BRUTE, ModelLayers.PIGLIN_BABY, ModelLayers.PIGLIN_BRUTE_ARMOR, ModelLayers.PIGLIN_BABY_ARMOR); this.name = name; }

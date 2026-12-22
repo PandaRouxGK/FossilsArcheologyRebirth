@@ -9,8 +9,8 @@ import net.minecraft.world.entity.player.Inventory;
 /** One clear native layout, with machine-specific recipes, labels and synchronized progress. */
 public final class NativeMachineScreen extends AbstractContainerScreen<NativeMachineMenu> {
     public NativeMachineScreen(NativeMachineMenu menu, Inventory inventory, Component title) { super(menu, inventory, title, 176, 166); }
-    @Override public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    @Override public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int x = leftPos, y = topPos;
         graphics.fill(x, y, x + imageWidth, y + imageHeight, 0xff292c31);
         graphics.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xffd7c8a7);

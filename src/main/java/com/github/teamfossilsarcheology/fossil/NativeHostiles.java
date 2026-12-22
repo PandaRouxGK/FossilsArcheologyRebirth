@@ -38,7 +38,7 @@ public final class NativeHostiles {
         EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, ModContent.id(name), builder.build(ResourceKey.create(Registries.ENTITY_TYPE, ModContent.id(name))));
         String id = "spawn_egg_" + name;
         var key = ResourceKey.create(Registries.ITEM, ModContent.id(id));
-        EGGS.put(name, Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type))));
+        EGGS.put(name, Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(type))));
         return type;
     }
 }

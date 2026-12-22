@@ -249,10 +249,10 @@ public class NativeAnimal extends Animal implements GeoEntity, NativeAgeLock, Bu
         super.aiStep();
         if (isDisplay()) return;
         if (level().isClientSide() && species().flying()) {
-            float bank = flyingNow() ? net.minecraft.util.Mth.clamp(-net.minecraft.util.Mth.wrapDegrees(getYRot() - yRotO) * 3, -20, 20) : 0;
+            float bank = flyingNow() ? Math.clamp(-net.minecraft.util.Mth.wrapDegrees(getYRot() - yRotO) * 3, -20, 20) : 0;
             float pitch = flyingNow() ? (float) -Math.toDegrees(Math.atan2(getDeltaMovement().y, Math.max(.01, getDeltaMovement().horizontalDistance()))) : 0;
             flightBank = net.minecraft.util.Mth.lerp(.2f, flightBank, bank);
-            flightPitch = net.minecraft.util.Mth.lerp(.15f, flightPitch, net.minecraft.util.Mth.clamp(pitch, -25, 25));
+            flightPitch = net.minecraft.util.Mth.lerp(.15f, flightPitch, Math.clamp(pitch, -25, 25));
         }
         if (level() instanceof ServerLevel server) {
             if (!isBaby() && getBbWidth() > 2) {

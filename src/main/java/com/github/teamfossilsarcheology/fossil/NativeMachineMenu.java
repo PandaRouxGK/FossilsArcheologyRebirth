@@ -25,9 +25,9 @@ public final class NativeMachineMenu extends AbstractContainerMenu {
         super(TYPES.get(kind), id);
         this.kind = kind; this.container = container; this.data = data;
         machineSlots = kind.equals("feeder") ? 2 : 3;
-        addSlot(new Slot(container, 0, 42, 36));
-        addSlot(new Slot(container, 1, 78, 36));
-        if (machineSlots == 3) addSlot(new Slot(container, 2, 132, 36) { @Override public boolean mayPlace(ItemStack stack) { return false; } });
+        addSlot(new Slot(container, 0, 42, 36, Slot.Section.INPUT));
+        addSlot(new Slot(container, 1, 78, 36, Slot.Section.FUEL));
+        if (machineSlots == 3) addSlot(new Slot(container, 2, 132, 36, Slot.Section.RESULT) { @Override public boolean mayPlace(ItemStack stack) { return false; } });
         addStandardInventorySlots(inventory, 8, 84);
         addDataSlots(data);
     }

@@ -91,18 +91,18 @@ final class AnimalLocomotion extends MoveControl<NativeAnimal> {
         }
         if (avoidance != null) direction = avoidance;
         float heading = (float) (Mth.atan2(direction.z, direction.x) * Mth.RAD_TO_DEG) - 90;
-        float turn = Mth.clamp(Mth.wrapDegrees(heading - mob.getYRot()), -mob.species().turnRate(), mob.species().turnRate());
+        float turn = Math.clamp(Mth.wrapDegrees(heading - mob.getYRot()), -mob.species().turnRate(), mob.species().turnRate());
         mob.setYRot(mob.getYRot() + turn);
         mob.yBodyRot = mob.getYRot(); mob.yHeadRot = mob.getYRot();
         float pitch = (float) (-Mth.atan2(direction.y, direction.horizontalDistance()) * Mth.RAD_TO_DEG);
-        mob.setXRot(Mth.lerp(.1f, mob.getXRot(), Mth.clamp(pitch, -35, 35)));
+        mob.setXRot(Mth.lerp(.1f, mob.getXRot(), Math.clamp(pitch, -35, 35)));
         double modifier = attack != null ? mob.species().chaseSpeed() : walk.getSpeedModifier();
         double speed = (mob.species().flying() ? mob.getAttributeValue(Attributes.FLYING_SPEED) : mob.species().swimSpeed()) * modifier;
         double alignment = Math.max(.15, Math.cos(Math.toRadians(Mth.wrapDegrees(heading - mob.getYRot()))));
         speed *= alignment;
         if (attack != null && mob.isWithinMeleeAttackRange(attack)) speed *= .25;
         double yaw = Math.toRadians(mob.getYRot());
-        Vec3 desired = new Vec3(-Math.sin(yaw) * speed, Mth.clamp(direction.y * speed, -speed * .6, speed * .6), Math.cos(yaw) * speed);
+        Vec3 desired = new Vec3(-Math.sin(yaw) * speed, Math.clamp(direction.y * speed, -speed * .6, speed * .6), Math.cos(yaw) * speed);
         mob.setDeltaMovement(mob.getDeltaMovement().lerp(desired, mob.species().flying() ? .08 : .16));
         mob.setSpeed((float) speed);
     }

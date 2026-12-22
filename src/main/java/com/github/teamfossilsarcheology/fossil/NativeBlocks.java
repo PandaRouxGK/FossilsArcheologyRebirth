@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.*;
 import java.io.InputStreamReader;
@@ -31,7 +31,7 @@ public final class NativeBlocks {
         for (BlockProfile profile : profiles) {
             ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ModContent.id(profile.name()));
             BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().setId(key).strength(2.5f)
-                    .sound(profile.sound().equals("wood") ? SoundType.WOOD : profile.sound().equals("grass") ? SoundType.GRASS : SoundType.STONE)
+                    .sound(profile.sound().equals("wood") ? BlockSoundSets.WOOD : profile.sound().equals("grass") ? BlockSoundSets.GRASS : BlockSoundSets.STONE)
                     .lightLevel(state -> profile.light());
             if (!profile.kind().equals("solid") && !profile.kind().equals("fossil")) properties.noOcclusion();
             if (profile.kind().contains("plant") || profile.kind().equals("sapling") || profile.kind().equals("vine")) properties.noCollision().randomTicks();
@@ -53,7 +53,7 @@ public final class NativeBlocks {
         try (var reader = new InputStreamReader(Objects.requireNonNull(NativeBlocks.class.getResourceAsStream("/assets/fossil/items.json")), StandardCharsets.UTF_8)) {
             for (String name : new Gson().fromJson(reader, String[].class)) if (name.startsWith("toy_")) {
                 var key = ResourceKey.create(Registries.BLOCK, ModContent.id(name));
-                TOYS.put(name, Registry.register(BuiltInRegistries.BLOCK, key, new NativeToyBlock(BlockBehaviour.Properties.of().setId(key).strength(1).noOcclusion().randomTicks().sound(SoundType.WOOD))));
+                TOYS.put(name, Registry.register(BuiltInRegistries.BLOCK, key, new NativeToyBlock(BlockBehaviour.Properties.of().setId(key).strength(1).noOcclusion().randomTicks().sound(BlockSoundSets.WOOD))));
             }
         } catch (Exception e) { throw new IllegalStateException("Cannot register enrichment blocks", e); }
     }
@@ -70,7 +70,7 @@ public final class NativeBlocks {
             case "button" -> new NativeButton(properties);
             case "pressure" -> new NativePressurePlate(properties);
             case "wall" -> new WallBlock(properties);
-            case "leaves" -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+            case "leaves" -> new LeavesBlock(java.util.Optional.empty(), properties);
             case "glass" -> new NativeDecorBlock(properties);
             case "bars" -> new NativeBars(properties);
             case "bed" -> new BedBlock(DyeColor.WHITE, properties);
@@ -85,10 +85,10 @@ public final class NativeBlocks {
         };
     }
     private static final class NativeStairs extends StairBlock { NativeStairs(BlockBehaviour.Properties p) { super(Blocks.OAK_PLANKS.defaultBlockState(), p); } }
-    private static final class NativeDoor extends DoorBlock { NativeDoor(BlockBehaviour.Properties p) { super(BlockSetType.OAK, p); } }
-    private static final class NativeTrapdoor extends TrapDoorBlock { NativeTrapdoor(BlockBehaviour.Properties p) { super(BlockSetType.OAK, p); } }
-    private static final class NativeButton extends ButtonBlock { NativeButton(BlockBehaviour.Properties p) { super(BlockSetType.OAK, 30, p); } }
-    private static final class NativePressurePlate extends PressurePlateBlock { NativePressurePlate(BlockBehaviour.Properties p) { super(BlockSetType.OAK, p); } }
+    private static final class NativeDoor extends DoorBlock { NativeDoor(BlockBehaviour.Properties p) { super(BlockSetType.DEFAULT_WOOD, p); } }
+    private static final class NativeTrapdoor extends TrapDoorBlock { NativeTrapdoor(BlockBehaviour.Properties p) { super(BlockSetType.DEFAULT_WOOD, p); } }
+    private static final class NativeButton extends ButtonBlock { NativeButton(BlockBehaviour.Properties p) { super(BlockSetType.DEFAULT_WOOD, 30, p); } }
+    private static final class NativePressurePlate extends PressurePlateBlock { NativePressurePlate(BlockBehaviour.Properties p) { super(BlockSetType.DEFAULT_WOOD, p); } }
     private static final class NativeBars extends IronBarsBlock { NativeBars(BlockBehaviour.Properties p) { super(p); } }
     private static final class NativeRail extends RailBlock { NativeRail(BlockBehaviour.Properties p) { super(p); } }
     private static final class NativeSand extends FallingBlock {

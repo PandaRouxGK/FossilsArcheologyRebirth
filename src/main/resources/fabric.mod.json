@@ -14,7 +14,11 @@
   "icon": "fossils.png",
   "environment": "*",
   "mixins": [
-    "fossil.mixins.json"
+    "fossil.mixins.json",
+    {
+      "config": "fossil.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "entrypoints": {
     "main": [

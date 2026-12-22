@@ -18,13 +18,13 @@ public final class DinopediaScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Next"), button -> page = Math.min((lines().size() - 1) / linesPerPage(), page + 1)).bounds(width / 2 + 55, height - 35, 100, 20).build());
     }
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(0, 0, width, height, 0x88000000);
         int x = (width - Math.min(440, width - 60)) / 2;
         graphics.fill(x - 12, 15, width - x + 12, height - 45, 0xffe1d2ae);
         graphics.text(font, "Dinopedia", x, 25, 0xff30271e, false);
         var lines = lines(); int count = linesPerPage(); page = Math.min(page, Math.max(0, (lines.size() - 1) / count));
         for (int i = 0; i < count && page * count + i < lines.size(); i++) graphics.text(font, lines.get(page * count + i), x, 48 + i * 12, 0xff30271e, false);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 }

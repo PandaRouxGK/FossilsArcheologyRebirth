@@ -56,7 +56,7 @@ public final class NativeAnimals {
             String itemName = "spawn_egg_" + profile.name();
             ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ModContent.id(itemName));
             SPAWN_EGGS.put(profile.name(), Registry.register(BuiltInRegistries.ITEM, itemKey,
-                    new SpawnEggItem(new Item.Properties().setId(itemKey).spawnEgg(type))));
+                    new SpawnEggItem(new Item.Properties().setId(itemKey).spawns(type))));
             for (String suffix : List.of("ambient", "hurt", "death")) {
                 String soundName = profile.name() + "_" + suffix;
                 SOUNDS.put(soundName, Registry.register(BuiltInRegistries.SOUND_EVENT, ModContent.id(soundName),

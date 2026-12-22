@@ -4,7 +4,7 @@
 
 **Bring prehistory back to Minecraft.**
 
-Minecraft **26.3** · **Fabric** · Java **25** · Version **0.0.1**
+Minecraft **26.4.1** · **Fabric** · Java **25** · Version **0.0.1**
 
 [Installation](#installation) · [Play guide](docs/PLAY_GUIDE.md) · [Build from source](#build-from-source) · [Report a bug](https://github.com/gemdYT/FossilsArcheologyRebirth/issues)
 
@@ -38,7 +38,7 @@ The [play guide](docs/PLAY_GUIDE.md) covers recipes, animal commands, incubation
 
 ## Installation
 
-1. Use **Minecraft 26.3**, **Java 25**, and **Fabric Loader 0.19.5 or newer**.
+1. Use **Minecraft 26.4.1**, **Java 25**, and **Fabric Loader 0.20.1 or newer**.
 2. Download the **0.0.1 install kit** from [GitHub Releases](https://github.com/gemdYT/FossilsArcheologyRebirth/releases). Extract the kit and copy its **six jars** from `mods/` into your instance's `mods/` folder. You can also create the kit using the build steps below.
 3. Remove the previous Rebirth mod jar and restart Minecraft.
 
@@ -46,17 +46,17 @@ If you download the standalone mod jar instead, install these Fabric libraries a
 
 | Library | Version |
 | :--- | :--- |
-| Fabric API | 0.161.0+26.3 |
-| GeckoLib | 5.5.7 |
-| TerraBlender | 26.3.0.0.9 |
-| SmartBrainLib | 2.0.2 |
-| Structure Pool API | 1.3.0+26.3-fabric |
+| Fabric API | 0.170.0+26.4.1 |
+| GeckoLib | 5.6 |
+| TerraBlender | 26.3.0.0.11 |
+| SmartBrainLib | 2.0.4 |
+| Structure Pool API | 1.3.0+26.3-fabric (no 26.4.x release yet) |
 
 Team Reborn Energy **5.0.0** is bundled inside the mod jar.
 
 **Current status:** 0.0.1 is the first Rebirth release, starting a new version sequence for the Fabric port. Representative movement, animation, hunting, machines and progression have been checked. Broad species balance, long-session stability, modpack compatibility and dedicated-server gameplay still need testing. See the [testing notes](docs/PLAY_GUIDE.md#testing-and-simplified-behavior).
 
-Minecraft 26.3 is the verified target. Future Minecraft versions will need their own compatibility checks.
+Minecraft 26.4.1 is the target of the `port/26.4` branch. Structure Pool API has no 26.4.x release yet; 1.3.0+26.3-fabric is used and loads correctly.
 
 ## Build from source
 
