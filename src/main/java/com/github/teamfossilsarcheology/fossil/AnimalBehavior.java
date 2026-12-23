@@ -45,7 +45,7 @@ final class AnimalBehavior {
         if (fishOnly ? !fish
                 : !(target instanceof Animal) && !(animal.species().diet().contains("PISCI") && fish)) return false;
         return target.getMaxHealth() <= animal.getMaxHealth() * (fishOnly ? .75 : 1.25)
-                && target.getBbWidth() <= animal.getBbWidth() * (fishOnly ? .9 : 1.3);
+                && target.getBbWidth() <= animal.getBbWidth() * (fishOnly ? 1.0 : 1.3);
     }
 
     boolean canKeepAttacking(LivingEntity target) {

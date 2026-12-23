@@ -100,7 +100,7 @@ final class AnimalLocomotion extends MoveControl<NativeAnimal> {
         double speed = (mob.species().flying() ? mob.getAttributeValue(Attributes.FLYING_SPEED) : mob.species().swimSpeed()) * modifier;
         double alignment = Math.max(.15, Math.cos(Math.toRadians(Mth.wrapDegrees(heading - mob.getYRot()))));
         speed *= alignment;
-        if (attack != null && mob.isWithinMeleeAttackRange(attack)) speed *= .25;
+        if (attack != null && (mob.isWithinMeleeAttackRange(attack) || distance < Math.max(4, mob.getBbWidth() * 2))) speed *= .25;
         double yaw = Math.toRadians(mob.getYRot());
         Vec3 desired = new Vec3(-Math.sin(yaw) * speed, Math.clamp(direction.y * speed, -speed * .6, speed * .6), Math.cos(yaw) * speed);
         mob.setDeltaMovement(mob.getDeltaMovement().lerp(desired, mob.species().flying() ? .08 : .16));
