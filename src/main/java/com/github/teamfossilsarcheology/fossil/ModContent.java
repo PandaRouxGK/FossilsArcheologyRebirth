@@ -38,7 +38,7 @@ public final class ModContent {
             properties.strength(3f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).mapColor(MapColor.STONE)));
     public static final MachineBlock ANALYZER = block("analyzer", MachineBlock::new);
     public static final MachineBlock CULTURE_VAT = block("culture_vat", MachineBlock::new);
-    public static final MachineBlock DODO_EGG = block("dodo_egg", properties -> new MachineBlock(properties.strength(0.5f).noOcclusion()));
+    public static final DinosaurEggBlock DODO_EGG = block("dodo_egg", properties -> new DinosaurEggBlock(properties.strength(0.5f).noOcclusion()));
     public static final BlockEntityType<MachineBlockEntity> MACHINE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("revival_machine"),
             new BlockEntityType<>(MachineBlockEntity::new, Set.of(ANALYZER, CULTURE_VAT, DODO_EGG)));
     public static final Item FOSSIL_ORE_ITEM = blockItem("fossil_ore", FOSSIL_ORE);

@@ -67,7 +67,11 @@ public final class MachineBlockEntity extends BaseContainerBlockEntity implement
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) { return slot < 2 && canPlaceItem(slot, stack); }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 2; }
     public static void tick(Level level, BlockPos pos, BlockState state, MachineBlockEntity machine) {
-        if (state.is(ModContent.DODO_EGG)) { machine.incubate((ServerLevel) level, pos); return; }
+        if (state.is(ModContent.DODO_EGG)) {
+            if (state.hasProperty(DinosaurEggBlock.SPECIES_ID) && state.getValue(DinosaurEggBlock.SPECIES_ID) != DinosaurEggBlock.indexOf(machine.species))
+                level.setBlock(pos, DinosaurEggBlock.withSpecies(state, machine.species), Block.UPDATE_CLIENTS);
+            machine.incubate((ServerLevel) level, pos); return;
+        }
         if (machine.kind().equals("feeder")) {
             if (level.getGameTime() % 40 == 0) machine.feed((ServerLevel) level);
             return;

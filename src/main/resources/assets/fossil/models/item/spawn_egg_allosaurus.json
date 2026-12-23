@@ -1,1 +1,6 @@
-{"parent": "minecraft:item/chicken_spawn_egg"}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fossil:item/spawn_egg_allosaurus"
+  }
+}
