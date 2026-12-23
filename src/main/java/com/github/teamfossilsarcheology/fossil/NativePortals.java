@@ -27,6 +27,10 @@ public final class NativePortals {
     private NativePortals() {}
     public static void initialize() { /* Register the return attachment before worlds load. */ }
     public static boolean enter(ServerPlayer player, boolean treasure) {
+        if (!FantasyContent.enabled()) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Fantasy content is disabled in fossil.json."), true);
+            return false;
+        }
         if (treasure && !player.isCreative()) {
             var lair = player.level().getServer().getLevel(LAIR);
             if (lair == null || !Boolean.TRUE.equals(((AttachmentTarget)lair).getAttached(BOSS_DEFEATED))) {
@@ -66,6 +70,7 @@ public final class NativePortals {
     }
     public static void defeated(net.minecraft.server.level.ServerLevel level) { if (level.dimension().equals(LAIR)) ((AttachmentTarget)level).setAttached(BOSS_DEFEATED, true); }
     public static boolean home(ServerPlayer player) {
+        if (!FantasyContent.enabled()) return false;
         var point = ((AttachmentTarget)player).getAttached(RETURN);
         if (point == null) return false;
         var target = player.level().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, net.minecraft.resources.Identifier.parse(point.dimension())));

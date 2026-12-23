@@ -28,7 +28,7 @@ The first five libraries are separate runtime jars. Fabric Loader is the platfor
 - `NativeWorldGen` isolates TerraBlender and Structure Pool API integration. Ores, trees, vegetation, ruins and temples otherwise use native data. `VolcanoFeature` is the small custom cone feature.
 - `NativePortals` owns the two fixed dimensions, saved return position, arena creation and defeat gate through persistent Fabric attachments. `NativeAnu` owns encounter phases.
 - `DinopediaPayload` sends bounded read-only server information to the paginated native screen. Client rendering/screens are confined to the client package and entrypoint.
-- Configuration is a small JSON file using the game's Gson. Incubation and care intervals are configurable; processing durations and rewards are reloadable data.
+- Configuration is a small JSON file using the game's Gson. Incubation and care intervals are configurable, and `fantasyContentEnabled` (default `true`) can disable Anu dimensions, hostile fantasy mobs, Scarab/Ancient items and their blocks, structures, recipes and loot while real prehistoric and archaeology content remains active. Invalid or old config files fall back safely without crashing. Processing durations and rewards are reloadable data.
 
 Minecraft 26.3 uses singular loot `condition` and `modifier` keys with `type` discriminators. Old `conditions/functions/function` keys must not be reintroduced. Native structures live in `data/fossil/structure`; features in `worldgen/feature`.
 

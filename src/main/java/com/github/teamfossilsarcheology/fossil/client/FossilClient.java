@@ -55,16 +55,18 @@ public final class FossilClient implements ClientModInitializer {
                 context -> new AnimalRenderer(context, NativeAnimals.profile(type))));
         NativeAnimals.DISPLAYS.forEach((name, type) -> entityRenderer(type, context -> new AnimalRenderer(context, NativeAnimals.profile(type), true)));
         entityRenderer(NativeAnimals.QUAGGA, QuaggaRenderer::new);
-        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.ANU, context -> new NativeBruteRenderer(context, "anu_boss"));
-        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.SENTRY, context -> new NativeBruteRenderer(context, "sentry_piglin"));
-        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.TAR_SLIME, context -> new net.minecraft.client.renderer.entity.SlimeRenderer(context) {
-            @Override public Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.SlimeRenderState state) { return ModContent.id("textures/entity/tar_slime.png"); }
-        });
-        entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.FAILURE, context -> new GeoEntityRenderer<>(context, new GeoModel<com.github.teamfossilsarcheology.fossil.NativeFailure>() {
-            @Override public Identifier getModelResource(GeoRenderState state) { return ModContent.id("entity/failuresaurus_theropod"); }
-            @Override public Identifier getTextureResource(GeoRenderState state) { return ModContent.id("textures/entity/failuresaurus/failuresaurus_theropod.png"); }
-            @Override public Identifier getAnimationResource(com.github.teamfossilsarcheology.fossil.NativeFailure entity) { return ModContent.id("failuresaurus_theropod"); }
-        }));
+        if (com.github.teamfossilsarcheology.fossil.FantasyContent.enabled()) {
+            entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.ANU, context -> new NativeBruteRenderer(context, "anu_boss"));
+            entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.SENTRY, context -> new NativeBruteRenderer(context, "sentry_piglin"));
+            entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.TAR_SLIME, context -> new net.minecraft.client.renderer.entity.SlimeRenderer(context) {
+                @Override public Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.SlimeRenderState state) { return ModContent.id("textures/entity/tar_slime.png"); }
+            });
+            entityRenderer(com.github.teamfossilsarcheology.fossil.NativeHostiles.FAILURE, context -> new GeoEntityRenderer<>(context, new GeoModel<com.github.teamfossilsarcheology.fossil.NativeFailure>() {
+                @Override public Identifier getModelResource(GeoRenderState state) { return ModContent.id("entity/failuresaurus_theropod"); }
+                @Override public Identifier getTextureResource(GeoRenderState state) { return ModContent.id("textures/entity/failuresaurus/failuresaurus_theropod.png"); }
+                @Override public Identifier getAnimationResource(com.github.teamfossilsarcheology.fossil.NativeFailure entity) { return ModContent.id("failuresaurus_theropod"); }
+            }));
+        }
     }
 
     public static <T extends Entity> void entityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {

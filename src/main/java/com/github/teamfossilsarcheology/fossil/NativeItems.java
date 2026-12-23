@@ -41,6 +41,7 @@ public final class NativeItems {
         } catch (Exception exception) { throw new IllegalStateException("Cannot load native item catalog", exception); }
         DNA_SPECIES.put(ModContent.DODO_DNA, "dodo");
         for (String name : names) {
+            if (!FantasyContent.enabled() && FantasyContent.isDisabledItem(name)) continue;
             ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ModContent.id(name));
             Item.Properties properties = new Item.Properties().setId(key);
             Item item;

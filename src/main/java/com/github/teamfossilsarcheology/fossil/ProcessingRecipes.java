@@ -27,7 +27,11 @@ public final class ProcessingRecipes implements SimpleSynchronousResourceReloadL
     public static boolean isFuel(String machine, ItemStack stack) { return recipes.stream().anyMatch(r -> r.machine().equals(machine) && r.fuel() != null && r.fueledBy(stack)); }
     public static boolean animalFood(ItemStack stack) { return stack.has(net.minecraft.core.component.DataComponents.FOOD) || stack.is(Items.WHEAT) || stack.is(Items.WHEAT_SEEDS) || stack.is(NativeItems.get("fern_seed")); }
     public static String guide() {
-        return "Fossils and Archeology Rebirth\n\nMine fossil-bearing stone with a pickaxe, or sift sand and gravel. Analyze fossils for DNA; culture DNA with Bio-Goo, then place the cultured egg or embryo. Aquatic eggs require water above them.\n\nAnalyze plant fossils twice: recover a fossil seed or sapling, then extract its living counterpart. Plant and use bonemeal to grow it.\n\nFeed juveniles twice to tame them. Adults need four feeds, or eight for predators. The whip, skull stick, or crouching with an empty hand cycles Wander / Follow / Stay. Saddle a large adult and mount with an empty hand; use jump to hop or rise in water.\n\nFood and feeders restore hunger and health. Place toys and interact with them to restore mood. Fed, content adults breed with their usual food. Water buckets capture small aquatic animals or supported juveniles, preserving care and ownership.\n\nPlace a skull on the ground to start a museum skeleton. Add matching bone groups, then use an empty hand to change pose. Its owner can break it to recover the bones.\n\nAnalyze relic scrap, then repair artifacts with iron or pottery shards at the worktable. Find ancient ruins, temples and dig sites. Use an ancient key on an Anu statue to enter his arena; defeat him and use his scarab gem inside the lair to enter the treasury. Home portals return you to your starting point.\n\nUse the dinopedia on an animal for its care and history, or on a machine for recipes. Hoppers insert from above and extract below; fuel enters from the side. Optional energy speeds processors up without being required.\n\nCredits\nRebirth project: gemdYT.\nOriginal mod and assets: TeamFossilsArcheology and the original mod community.";
+        StringBuilder text = new StringBuilder();
+        text.append("Fossils and Archeology Rebirth\n\nMine fossil-bearing stone with a pickaxe, or sift sand and gravel. Analyze fossils for DNA; culture DNA with Bio-Goo, then place the cultured egg or embryo. Aquatic eggs require water above them.\n\nAnalyze plant fossils twice: recover a fossil seed or sapling, then extract its living counterpart. Plant and use bonemeal to grow it.\n\nFeed juveniles twice to tame them. Adults need four feeds, or eight for predators. The whip, skull stick, or crouching with an empty hand cycles Wander / Follow / Stay. Saddle a large adult and mount with an empty hand; use jump to hop or rise in water.\n\nFood and feeders restore hunger and health. Place toys and interact with them to restore mood. Fed, content adults breed with their usual food. Water buckets capture small aquatic animals or supported juveniles, preserving care and ownership.\n\nPlace a skull on the ground to start a museum skeleton. Add matching bone groups, then use an empty hand to change pose. Its owner can break it to recover the bones.\n\nAnalyze relic scrap, then repair artifacts with iron or pottery shards at the worktable. Find dig sites and villages.");
+        if (FantasyContent.enabled()) text.append(" Use an ancient key on an Anu statue to enter his arena; defeat him and use his scarab gem inside the lair to enter the treasury. Home portals return you to your starting point.");
+        text.append("\n\nUse the dinopedia on an animal for its care and history, or on a machine for recipes. Hoppers insert from above and extract below; fuel enters from the side. Optional energy speeds processors up without being required.\n\nCredits\nRebirth project: gemdYT.\nOriginal mod and assets: TeamFossilsArcheology and the original mod community.");
+        return text.toString();
     }
     public static String describe(String machine) {
         if (machine.equals("feeder")) return "Feeder\n\nPut food in either slot. The feeder cares for animals within eight blocks every two seconds. Food must match the animal's diet.\n\n" + guide();
@@ -47,9 +51,17 @@ public final class ProcessingRecipes implements SimpleSynchronousResourceReloadL
     @Override public Identifier getFabricId() { return ModContent.id("processing"); }
     @Override public void onResourceManagerReload(ResourceManager manager) {
         List<Recipe> loaded = new ArrayList<>();
-        manager.listResources("fossil_processing", id -> id.getPath().endsWith(".json")).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
+        var entries = manager.listResources("fossil_processing", id -> id.getPath().endsWith(".json")).entrySet().stream().sorted(Map.Entry.comparingByKey()).toList();
+        for (var entry : entries) {
             try (var reader = entry.getValue().openAsReader()) {
                 Recipe recipe = new Gson().fromJson(reader, Recipe.class);
+                if (!FantasyContent.enabled()) {
+                    List<String> inputs = recipe.inputs() == null ? List.of() : recipe.inputs().stream().filter(id -> !FantasyContent.isDisabledId(id)).toList();
+                    List<Result> results = recipe.results() == null ? List.of() : recipe.results().stream().filter(result -> !FantasyContent.isDisabledId(result.item())).toList();
+                    if (inputs.isEmpty() || results.isEmpty()) continue;
+                    String fuel = recipe.fuel() != null && FantasyContent.isDisabledId(recipe.fuel()) ? null : recipe.fuel();
+                    recipe = new Recipe(recipe.machine(), inputs, fuel, recipe.ticks(), results);
+                }
                 if (!NativeMachineMenu.TYPES.containsKey(recipe.machine()) || recipe.ticks() < 1 || recipe.ticks() > 12000 || recipe.inputs().isEmpty() || recipe.results().isEmpty()) throw new IllegalArgumentException("Invalid machine, duration or inputs");
                 for (String id : recipe.inputs()) validate(id);
                 if (recipe.fuel() != null) validate(recipe.fuel());
@@ -57,7 +69,7 @@ public final class ProcessingRecipes implements SimpleSynchronousResourceReloadL
                 for (Result result : recipe.results()) { validate(result.item()); if (result.count() < 1 || result.count() > 64 || result.weight() < 1 || result.weight() > 10000) throw new IllegalArgumentException("Invalid output"); weight = Math.addExact(weight, result.weight()); }
                 loaded.add(recipe);
             } catch (Exception e) { throw new IllegalStateException("Invalid fossil processing recipe " + entry.getKey(), e); }
-        });
+        }
         recipes = List.copyOf(loaded);
     }
     private static void validate(String value) { if (!BuiltInRegistries.ITEM.containsKey(Identifier.parse(value))) throw new IllegalArgumentException("Unknown item " + value); }

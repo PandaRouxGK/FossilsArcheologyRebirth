@@ -29,6 +29,7 @@ public final class NativeBlocks {
             profiles = new Gson().fromJson(reader, BlockProfile[].class);
         } catch (Exception exception) { throw new IllegalStateException("Cannot load catalog block catalog", exception); }
         for (BlockProfile profile : profiles) {
+            if (!FantasyContent.enabled() && FantasyContent.isDisabledBlock(profile.name())) continue;
             ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ModContent.id(profile.name()));
             BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().setId(key).strength(2.5f)
                     .sound(profile.sound().equals("wood") ? BlockSoundSets.WOOD : profile.sound().equals("grass") ? BlockSoundSets.GRASS : BlockSoundSets.STONE)

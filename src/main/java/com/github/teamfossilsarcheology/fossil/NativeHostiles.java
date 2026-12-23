@@ -19,6 +19,7 @@ public final class NativeHostiles {
     public static EntityType<NativeFailure> FAILURE;
     public static final Map<String, Item> EGGS = new LinkedHashMap<>();
     public static void initialize() {
+        if (!FantasyContent.enabled()) return;
         ANU = register("anu_boss", EntityType.Builder.of(NativeAnu::new, MobCategory.MONSTER).sized(.8f, 2.4f));
         FabricDefaultAttributeRegistry.register(ANU, PiglinBrute.createAttributes().add(Attributes.MAX_HEALTH, 150).add(Attributes.ATTACK_DAMAGE, 10));
         SENTRY = brute("sentry_piglin", 35, 6);
