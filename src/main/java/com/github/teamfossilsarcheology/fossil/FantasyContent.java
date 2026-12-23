@@ -1,5 +1,11 @@
 package com.github.teamfossilsarcheology.fossil;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.minecraft.resources.Identifier;
 
 import java.util.Set;
@@ -46,12 +52,27 @@ public final class FantasyContent {
             "recipe/essence_chicken.json", "recipe/essence_stunted.json",
             "recipe/magic_conch.json", "recipe/scarab_axe.json", "recipe/scarab_gem_aquatic.json",
             "recipe/scarab_hoe.json", "recipe/scarab_pickaxe.json", "recipe/scarab_shovel.json",
-            "recipe/scarab_sword.json", "recipe/spawn_egg_tar_slime.json");
+            "recipe/scarab_sword.json", "recipe/spawn_egg_tar_slime.json",
+            "villager_trade/archeologist/3/broken_sword.json",
+            "villager_trade/archeologist/3/broken_helmet.json",
+            "villager_trade/archeologist/4/broken_sword.json",
+            "villager_trade/archeologist/4/broken_helmet.json",
+            "villager_trade/archeologist/5/broken_sword.json",
+            "villager_trade/archeologist/5/broken_helmet.json",
+            "villager_trade/archeologist/5/ancient_key.json");
 
     private static final Set<String> HIDDEN_PREFIXES = Set.of(
             "worldgen/template_pool/anu_castle/",
             "structure/anu_castle", "structure/aztec/",
             "loot_table/chests/aztec/");
+
+    private static final Set<String> HIDDEN_TRADES = Set.of(
+            "fossil:archeologist/3/broken_sword", "fossil:archeologist/3/broken_helmet",
+            "fossil:archeologist/4/broken_sword", "fossil:archeologist/4/broken_helmet",
+            "fossil:archeologist/5/broken_sword", "fossil:archeologist/5/broken_helmet",
+            "fossil:archeologist/5/ancient_key");
+
+    private static final Gson GSON = new GsonBuilder().create();
 
     public static boolean enabled() {
         return ModConfig.fantasyContentEnabled;
@@ -85,5 +106,55 @@ public final class FantasyContent {
             return BLOCKS.contains(name);
         }
         return false;
+    }
+
+    /** True for JSON files whose entries must be filtered rather than removed entirely. */
+    public static boolean isFilteredData(Identifier id) {
+        String namespace = id.getNamespace();
+        String path = id.getPath();
+        if ("fossil".equals(namespace)) {
+            return path.endsWith(".json") && (path.startsWith("tags/") || path.startsWith("trade_set/"));
+        }
+        return "minecraft".equals(namespace) && "tags/block/mineable/pickaxe.json".equals(path);
+    }
+
+    /** Returns filtered JSON text, or null when the resource has no disabled references. */
+    public static String filterJson(Identifier id, String json) {
+        try {
+            JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+            boolean changed = false;
+            if (id.getPath().startsWith("tags/")) {
+                JsonArray values = root.getAsJsonArray("values");
+                if (values != null) {
+                    JsonArray kept = new JsonArray();
+                    for (JsonElement element : values) {
+                        String raw = element.isJsonPrimitive() ? element.getAsString() : "";
+                        String value = raw.startsWith("#") || raw.startsWith("?") ? raw.substring(1) : raw;
+                        if (!raw.startsWith("#") && isDisabledId(value)) {
+                            changed = true;
+                            continue;
+                        }
+                        kept.add(element);
+                    }
+                    if (changed) root.add("values", kept);
+                }
+            } else if (id.getPath().startsWith("trade_set/")) {
+                JsonArray trades = root.getAsJsonArray("trades");
+                if (trades != null) {
+                    JsonArray kept = new JsonArray();
+                    for (JsonElement element : trades) {
+                        if (element.isJsonPrimitive() && HIDDEN_TRADES.contains(element.getAsString())) {
+                            changed = true;
+                            continue;
+                        }
+                        kept.add(element);
+                    }
+                    if (changed) root.add("trades", kept);
+                }
+            }
+            return changed ? GSON.toJson(root) : null;
+        } catch (RuntimeException exception) {
+            return null;
+        }
     }
 }
