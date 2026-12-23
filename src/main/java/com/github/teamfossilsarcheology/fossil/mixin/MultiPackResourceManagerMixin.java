@@ -18,7 +18,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Predicate;
 
 /** Hides optional fantasy data files (dimensions, structures, recipes, loot) when disabled. */
 @Mixin(MultiPackResourceManager.class)
@@ -56,7 +55,7 @@ abstract class MultiPackResourceManagerMixin {
     }
 
     @Inject(method = "listResourceStacks", at = @At("RETURN"), cancellable = true)
-    private void fossil$filterResourceStacks(String path, Predicate<Identifier> filter,
+    private void fossil$filterResourceStacks(String path, ResourceManager.Selector selector,
             CallbackInfoReturnable<Map<Identifier, List<Resource>>> cir) {
         if (fossil$packType != PackType.SERVER_DATA || FantasyContent.enabled()) return;
         Map<Identifier, List<Resource>> filtered = new LinkedHashMap<>();
