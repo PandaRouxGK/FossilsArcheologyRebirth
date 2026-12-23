@@ -26,7 +26,12 @@ public final class NativeFailure extends Monster implements GeoEntity {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<NativeFailure>("movement", 5, state -> state.setAndContinue(RawAnimation.begin().thenLoop(state.isMoving() ? "native.walk" : "native.idle"))));
+        controllers.add(new AnimationController<NativeFailure>("movement", 5, state -> isDeadOrDying()
+                ? com.geckolib.animation.object.PlayState.STOP
+                : state.setAndContinue(RawAnimation.begin().thenLoop(state.isMoving() ? "native.walk" : "native.idle"))));
+        controllers.add(new AnimationController<NativeFailure>("death", 2, state -> isDeadOrDying()
+                ? state.setAndContinue(RawAnimation.begin().thenPlay("death"))
+                : com.geckolib.animation.object.PlayState.STOP));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 }

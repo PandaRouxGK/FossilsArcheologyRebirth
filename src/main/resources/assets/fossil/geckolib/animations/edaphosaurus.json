@@ -1,6 +1,18 @@
 {
   "format_version": "1.8.0",
   "animations": {
+    "death": {
+      "loop": false,
+      "animation_length": 0.8,
+      "bones": {
+        "bodyUpper": {
+          "rotation": {
+            "0.0": {"vector": [0, 0, 0], "easing": "easeInQuad"},
+            "0.8": {"vector": [0, 0, 90], "easing": "linear"}
+          }
+        }
+      }
+    },
     "animation.edaphosaurus.attack": {
       "animation_length": 0.5833,
       "bones": {

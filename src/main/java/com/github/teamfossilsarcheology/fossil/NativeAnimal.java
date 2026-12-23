@@ -282,9 +282,14 @@ public class NativeAnimal extends Animal implements GeoEntity, NativeAgeLock, Bu
             controllers.add(new AnimationController<NativeAnimal>("display", 0, state -> state.setAndContinue(RawAnimation.begin().thenLoop("museum.pose" + entityData.get(DISPLAY_POSE)))));
             return;
         }
-        controllers.add(new AnimationController<NativeAnimal>("movement", 4, state -> state.setAndContinue(RawAnimation.begin().thenLoop(movementAnimation()))));
+        controllers.add(new AnimationController<NativeAnimal>("movement", 4, state -> isDeadOrDying()
+                ? com.geckolib.animation.object.PlayState.STOP
+                : state.setAndContinue(RawAnimation.begin().thenLoop(movementAnimation()))));
         controllers.add(new AnimationController<NativeAnimal>("attack", 2, state -> com.geckolib.animation.object.PlayState.STOP)
                 .triggerableAnim("strike", RawAnimation.begin().thenPlay(species().attack())));
+        controllers.add(new AnimationController<NativeAnimal>("death", 2, state -> isDeadOrDying()
+                ? state.setAndContinue(RawAnimation.begin().thenPlay("death"))
+                : com.geckolib.animation.object.PlayState.STOP));
     }
     public String movementAnimation() {
         boolean fast = getDeltaMovement().horizontalDistance() > (species().amphibious() && isInWater() ? species().swimSpeed() : species().flying() ? species().flightSpeed() : species().speed()) * 1.05;

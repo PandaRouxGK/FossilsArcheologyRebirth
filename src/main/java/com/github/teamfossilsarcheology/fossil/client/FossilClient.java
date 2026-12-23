@@ -65,7 +65,9 @@ public final class FossilClient implements ClientModInitializer {
                 @Override public Identifier getModelResource(GeoRenderState state) { return ModContent.id("entity/failuresaurus_theropod"); }
                 @Override public Identifier getTextureResource(GeoRenderState state) { return ModContent.id("textures/entity/failuresaurus/failuresaurus_theropod.png"); }
                 @Override public Identifier getAnimationResource(com.github.teamfossilsarcheology.fossil.NativeFailure entity) { return ModContent.id("failuresaurus_theropod"); }
-            }));
+            }) {
+                @Override protected float getDeathMaxRotation(GeoRenderState state) { return 0; }
+            });
         }
     }
 
@@ -154,6 +156,8 @@ public final class FossilClient implements ClientModInitializer {
             float ageScale = pass.renderState().ageScale;
             super.scaleModelForRender(pass, widthScale * ageScale, heightScale * ageScale);
         }
+        // The death controller plays the species' own death clip, so the vanilla sideways tip-over would double it.
+        @Override protected float getDeathMaxRotation(GeoRenderState state) { return 0; }
     }
     private static void hideMissingBones(com.geckolib.cache.model.GeoBone[] bones, com.geckolib.renderer.base.BoneSnapshots snapshots, int mask) {
         for (var bone : bones) {
