@@ -86,7 +86,7 @@ public class NativeAnimal extends Animal implements GeoEntity, NativeAgeLock, Bu
         fromBucket = input.getBooleanOr("FromBucket", false);
         wildSpawn = input.getBooleanOr("WildSpawn", false);
         try { owner = java.util.UUID.fromString(input.getStringOr("Owner", "")); } catch (IllegalArgumentException ignored) { owner = null; }
-        entityData.set(HUNGER, Math.clamp(input.getIntOr("Hunger", 100), 0, 100));
+        entityData.set(HUNGER, Math.clamp(input.getIntOr("Hunger", species().carnivore() && !isDisplay() ? 70 : 100), 0, 100));
         entityData.set(MOOD, Math.clamp(input.getIntOr("Mood", 70), 0, 100));
         entityData.set(SADDLED, input.getBooleanOr("Saddled", false)); command = Math.clamp(input.getIntOr("Command", 0), 0, 2); trust = Math.clamp(input.getIntOr("Trust", 0), 0, 10);
         assembledBones.clear(); for (String bone : input.getStringOr("DisplayBones", "").split(",")) if (bone.startsWith("bone_") && bone.endsWith("_" + species().name()) && NativeItems.get(bone) != null) assembledBones.add(bone);
