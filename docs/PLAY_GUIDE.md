@@ -56,6 +56,12 @@ New predators start at 70 hunger so they can demonstrate hunting immediately. Th
 
 Use chicken essence to accelerate juvenile growth; stunted essence pauses it. A water bucket captures eligible small aquatic animals and preserves their care/age state.
 
+### Bred offspring ownership
+
+Vanilla tameable animals that copy ownership (wolf, cat) set the baby's owner to the breeding parent's owner in `getBreedOffspring`, and mark the baby tame when it appears. Vanilla animals that do not use owner-based taming (cows, horses and other horses) leave the baby untamed.
+
+In this port, `NativeAnimal.spawnChildFromBreeding` places the species' fertilised incubation egg, and `MachineBlockEntity.incubate` creates the juvenile without an owner. A hatchling is therefore always wild, even when both parents are owned; ownership is not inherited. Any player can tame the wild juvenile with the usual food feeds (two feeds for a juvenile). The first player to reach the trust threshold becomes its owner, and later feeding does not change that owner. Food interactions on an owned animal do not check the owner, so other players can still feed it and trigger love. Bucket capture, commands, saddles, riding and exhibit assembly require the owner. Quaggas keep horse-style untamed offspring. This behavior is unchanged pending a design decision.
+
 Use a species skull on the ground to place an exhibit. Add matching arm, foot, leg, rib, skull, tail, unique and vertebra bones. Duplicate groups are rejected. Empty-hand interaction cycles three poses; attacking your exhibit returns its assembled bones. Displayed anatomy is grouped approximately across different models.
 
 Use the dinopedia on animals/exhibits or machines for details, or in the air for the guide. Pages are navigable. Historical species descriptions currently use the included English text.
@@ -72,6 +78,6 @@ Native stairs, doors, beds, spears, armor, jukebox songs and barrel inventories 
 
 The focused client check covers actual land wandering, swimming, flight, owner following, Stay, autonomous land/fish hunting and eating, proactive fleeing, defensive herbivore retaliation, owner combat assistance, conspecific protection and escaped-prey abandonment. It additionally checks grounded Quetzalcoatlus takeoff and client flight-animation progression, sustained aquatic cruising, T. rex/Megalodon hunting and aggression toward Survival players, amphibious swimming/land pursuit, and rider priority over autonomous goals. It also covers native aquatic spawning in controlled swamp/river/ocean habitats, a normal generated world, ownership/save state, skeleton assembly, capture, native loot, template inventories, villager trades, machine processing/screens/automation, volcano placement and the Anu reward gate/portal return. It does not establish every species' combat, rendering or riding quality, long-session stability, distribution balance, or compatibility with every modpack.
 
-A separate dedicated-server session still needs testing after the server operator accepts Minecraft's EULA. No acceptance is written automatically.
+A dedicated-server pass with one connected client checked animal spawn syncing, breeding into a fertilised egg, incubation and juvenile hatching/taming, loot drops, and carnivore and defensive attacks. Two-player ownership checks and broad dedicated-server gameplay still need testing. The server operator must accept Minecraft's EULA; no acceptance is written automatically.
 
 Build/check: `.\gradlew.bat build`. Client smoke: `.\gradlew.bat runClientGameTest`. Data audit: `python tools/audit_content.py`. The audit checks references and acquisition sources, not full survival reachability or balance.
