@@ -17,8 +17,14 @@ import net.minecraft.world.entity.ai.navigation.*;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Native shared movement, combat and breeding; species keep their own assets and profiles. */
@@ -216,6 +222,52 @@ public class NativeAnimal extends Animal implements GeoEntity, NativeAgeLock, Bu
     @Override public boolean canMate(Animal other) { return !isDisplay() && hunger() >= 40 && mood() >= 20 && other.getType() == getType() && (!(other instanceof NativeAnimal animal) || animal.hunger() >= 40 && animal.mood() >= 20) && super.canMate(other); }
     @Override public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob other) {
         return getType().create(level, EntitySpawnReason.BREEDING) instanceof AgeableMob child ? child : null;
+    }
+    @Override public void spawnChildFromBreeding(ServerLevel level, Animal partner) {
+        String eggSpecies = species().name();
+        if (partner != null && !isDisplay() && NativeItems.INCUBATION_ITEMS.containsKey(eggSpecies)) {
+            BlockPos eggPos = findEggPosition(level, partner);
+            if (eggPos != null) {
+                AgeableMob child = getBreedOffspring(level, partner);
+                if (child != null) {
+                    finalizeSpawnChildFromBreeding(level, partner, child);
+                    level.setBlock(eggPos, DinosaurEggBlock.withSpecies(ModContent.DODO_EGG.defaultBlockState(), eggSpecies), Block.UPDATE_ALL);
+                    if (level.getBlockEntity(eggPos) instanceof MachineBlockEntity egg) egg.setSpecies(eggSpecies);
+                    return;
+                }
+            }
+        }
+        super.spawnChildFromBreeding(level, partner);
+    }
+    private BlockPos findEggPosition(ServerLevel level, Animal partner) {
+        boolean aquatic = species().aquatic();
+        BlockPos center = blockPosition();
+        double targetX = aquatic ? getX() : (getX() + partner.getX()) / 2.0;
+        double targetZ = aquatic ? getZ() : (getZ() + partner.getZ()) / 2.0;
+        BlockPos best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (int pass = 0; pass < 2 && best == null; pass++) {
+            for (int dy = 1; dy >= -2; dy--) {
+                for (int dx = -3; dx <= 3; dx++) {
+                    for (int dz = -3; dz <= 3; dz++) {
+                        BlockPos pos = center.offset(dx, dy, dz);
+                        BlockState state = level.getBlockState(pos);
+                        boolean water = state.getFluidState().is(FluidTags.WATER);
+                        if (!(state.isAir() || water || state.canBeReplaced())) continue;
+                        if (aquatic) {
+                            if (!level.getFluidState(pos.above()).is(FluidTags.WATER)) continue;
+                        } else {
+                            if (!state.getFluidState().isEmpty()) continue;
+                            if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) continue;
+                        }
+                        if (pass == 0 && !level.getEntitiesOfClass(LivingEntity.class, new AABB(pos), Entity::isAlive).isEmpty()) continue;
+                        double score = Math.abs(pos.getX() + .5 - targetX) + Math.abs(pos.getZ() + .5 - targetZ) + Math.abs(pos.getY() - center.getY()) * 2;
+                        if (score < bestScore) { bestScore = score; best = pos; }
+                    }
+                }
+            }
+        }
+        return best == null ? null : best.immutable();
     }
     @Override public boolean canBreatheUnderwater() { return species().amphibious(); }
     @Override public float getWalkTargetValue(net.minecraft.core.BlockPos pos, net.minecraft.world.level.LevelReader level) {
