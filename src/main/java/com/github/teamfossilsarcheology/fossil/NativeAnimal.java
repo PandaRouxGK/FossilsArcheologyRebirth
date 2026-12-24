@@ -106,6 +106,10 @@ public class NativeAnimal extends Animal implements GeoEntity, NativeAgeLock, Bu
     public int mood() { return entityData.get(MOOD); }
     public boolean ownedBy(Player player) { return owner != null && owner.equals(player.getUUID()); }
     public boolean domesticated() { return owner != null; }
+    public void claimFromEgg(java.util.UUID eggOwner) {
+        if (eggOwner == null) return;
+        owner = eggOwner; trust = Math.max(trust, isBaby() ? 2 : species().aggressive() ? 8 : 4); command = 1; setPersistenceRequired();
+    }
     public boolean staying() { return command == 2 || isVehicle(); }
     public String commandName() { return new String[]{"Wander", "Follow", "Stay"}[command]; }
     public void feed() { entityData.set(HUNGER, Math.min(100, hunger() + 25)); entityData.set(MOOD, Math.min(100, mood() + 8)); heal(3); }
@@ -231,8 +235,10 @@ public class NativeAnimal extends Animal implements GeoEntity, NativeAgeLock, Bu
                 AgeableMob child = getBreedOffspring(level, partner);
                 if (child != null) {
                     finalizeSpawnChildFromBreeding(level, partner, child);
+                    java.util.UUID eggOwner = ownerId();
+                    if (eggOwner == null && partner instanceof NativeAnimal other) eggOwner = other.ownerId();
                     level.setBlock(eggPos, DinosaurEggBlock.withSpecies(ModContent.DODO_EGG.defaultBlockState(), eggSpecies), Block.UPDATE_ALL);
-                    if (level.getBlockEntity(eggPos) instanceof MachineBlockEntity egg) egg.setSpecies(eggSpecies);
+                    if (level.getBlockEntity(eggPos) instanceof MachineBlockEntity egg) { egg.setSpecies(eggSpecies); egg.setOwner(eggOwner); }
                     return;
                 }
             }

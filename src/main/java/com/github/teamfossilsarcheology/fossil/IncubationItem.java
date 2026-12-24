@@ -11,7 +11,10 @@ public final class IncubationItem extends BlockItem {
     @Override protected boolean placeBlock(net.minecraft.world.item.context.BlockPlaceContext context, net.minecraft.world.level.block.state.BlockState state) {
         if (state.hasProperty(DinosaurEggBlock.SPECIES_ID)) state = DinosaurEggBlock.withSpecies(state, species);
         boolean placed = super.placeBlock(context, state);
-        if (placed && !context.getLevel().isClientSide() && context.getLevel().getBlockEntity(context.getClickedPos()) instanceof MachineBlockEntity egg) egg.setSpecies(species);
+        if (placed && !context.getLevel().isClientSide() && context.getLevel().getBlockEntity(context.getClickedPos()) instanceof MachineBlockEntity egg) {
+            egg.setSpecies(species);
+            egg.setOwner(context.getPlayer() == null ? null : context.getPlayer().getUUID());
+        }
         return placed;
     }
     @Override public void registerBlocks(java.util.Map<net.minecraft.world.level.block.Block, net.minecraft.world.item.Item> map, net.minecraft.world.item.Item item) {

@@ -801,1346 +801,1538 @@
       "y": 270
     },
     "active=false,facing=north,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 0
     },
     "active=false,facing=east,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 90
     },
     "active=false,facing=south,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 180
     },
     "active=false,facing=west,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 270
     },
     "active=true,facing=north,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 0
     },
     "active=true,facing=east,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 90
     },
     "active=true,facing=south,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 180
     },
     "active=true,facing=west,species=25": {
-      "model": "fossil:block/egg_item_gallimimus",
+      "model": "fossil:block/egg_item_elasmotherium",
       "y": 270
     },
     "active=false,facing=north,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 0
     },
     "active=false,facing=east,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 90
     },
     "active=false,facing=south,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 180
     },
     "active=false,facing=west,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 270
     },
     "active=true,facing=north,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 0
     },
     "active=true,facing=east,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 90
     },
     "active=true,facing=south,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 180
     },
     "active=true,facing=west,species=26": {
-      "model": "fossil:block/egg_item_gastornis",
+      "model": "fossil:block/egg_item_gallimimus",
       "y": 270
     },
     "active=false,facing=north,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 0
     },
     "active=false,facing=east,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 90
     },
     "active=false,facing=south,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 180
     },
     "active=false,facing=west,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 270
     },
     "active=true,facing=north,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 0
     },
     "active=true,facing=east,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 90
     },
     "active=true,facing=south,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 180
     },
     "active=true,facing=west,species=27": {
-      "model": "fossil:block/egg_item_glow_squid",
+      "model": "fossil:block/egg_item_gastornis",
       "y": 270
     },
     "active=false,facing=north,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 0
     },
     "active=false,facing=east,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 90
     },
     "active=false,facing=south,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 180
     },
     "active=false,facing=west,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 270
     },
     "active=true,facing=north,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 0
     },
     "active=true,facing=east,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 90
     },
     "active=true,facing=south,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 180
     },
     "active=true,facing=west,species=28": {
-      "model": "fossil:block/egg_item_henodus",
+      "model": "fossil:block/egg_item_glow_squid",
       "y": 270
     },
     "active=false,facing=north,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 0
     },
     "active=false,facing=east,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 90
     },
     "active=false,facing=south,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 180
     },
     "active=false,facing=west,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 270
     },
     "active=true,facing=north,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 0
     },
     "active=true,facing=east,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 90
     },
     "active=true,facing=south,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 180
     },
     "active=true,facing=west,species=29": {
-      "model": "fossil:block/egg_item_ichthyosaurus",
+      "model": "fossil:block/egg_item_henodus",
       "y": 270
     },
     "active=false,facing=north,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 0
     },
     "active=false,facing=east,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 90
     },
     "active=false,facing=south,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 180
     },
     "active=false,facing=west,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 270
     },
     "active=true,facing=north,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 0
     },
     "active=true,facing=east,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 90
     },
     "active=true,facing=south,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 180
     },
     "active=true,facing=west,species=30": {
-      "model": "fossil:block/egg_item_kelenken",
+      "model": "fossil:block/egg_item_ichthyosaurus",
       "y": 270
     },
     "active=false,facing=north,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 0
     },
     "active=false,facing=east,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 90
     },
     "active=false,facing=south,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 180
     },
     "active=false,facing=west,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 270
     },
     "active=true,facing=north,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 0
     },
     "active=true,facing=east,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 90
     },
     "active=true,facing=south,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 180
     },
     "active=true,facing=west,species=31": {
-      "model": "fossil:block/egg_item_liopleurodon",
+      "model": "fossil:block/egg_item_kelenken",
       "y": 270
     },
     "active=false,facing=north,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 0
     },
     "active=false,facing=east,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 90
     },
     "active=false,facing=south,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 180
     },
     "active=false,facing=west,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 270
     },
     "active=true,facing=north,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 0
     },
     "active=true,facing=east,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 90
     },
     "active=true,facing=south,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 180
     },
     "active=true,facing=west,species=32": {
-      "model": "fossil:block/egg_item_lonchodomas",
+      "model": "fossil:block/egg_item_liopleurodon",
       "y": 270
     },
     "active=false,facing=north,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 0
     },
     "active=false,facing=east,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 90
     },
     "active=false,facing=south,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 180
     },
     "active=false,facing=west,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 270
     },
     "active=true,facing=north,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 0
     },
     "active=true,facing=east,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 90
     },
     "active=true,facing=south,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 180
     },
     "active=true,facing=west,species=33": {
-      "model": "fossil:block/egg_item_megalania",
+      "model": "fossil:block/egg_item_lonchodomas",
       "y": 270
     },
     "active=false,facing=north,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 0
     },
     "active=false,facing=east,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 90
     },
     "active=false,facing=south,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 180
     },
     "active=false,facing=west,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 270
     },
     "active=true,facing=north,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 0
     },
     "active=true,facing=east,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 90
     },
     "active=true,facing=south,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 180
     },
     "active=true,facing=west,species=34": {
-      "model": "fossil:block/egg_item_megalodon",
+      "model": "fossil:block/egg_item_mammoth",
       "y": 270
     },
     "active=false,facing=north,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 0
     },
     "active=false,facing=east,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 90
     },
     "active=false,facing=south,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 180
     },
     "active=false,facing=west,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 270
     },
     "active=true,facing=north,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 0
     },
     "active=true,facing=east,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 90
     },
     "active=true,facing=south,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 180
     },
     "active=true,facing=west,species=35": {
-      "model": "fossil:block/egg_item_megalograptus",
+      "model": "fossil:block/egg_item_megalania",
       "y": 270
     },
     "active=false,facing=north,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 0
     },
     "active=false,facing=east,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 90
     },
     "active=false,facing=south,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 180
     },
     "active=false,facing=west,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 270
     },
     "active=true,facing=north,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 0
     },
     "active=true,facing=east,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 90
     },
     "active=true,facing=south,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 180
     },
     "active=true,facing=west,species=36": {
-      "model": "fossil:block/egg_item_meganeura",
+      "model": "fossil:block/egg_item_megaloceros",
       "y": 270
     },
     "active=false,facing=north,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 0
     },
     "active=false,facing=east,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 90
     },
     "active=false,facing=south,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 180
     },
     "active=false,facing=west,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 270
     },
     "active=true,facing=north,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 0
     },
     "active=true,facing=east,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 90
     },
     "active=true,facing=south,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 180
     },
     "active=true,facing=west,species=37": {
-      "model": "fossil:block/egg_item_mosasaurus",
+      "model": "fossil:block/egg_item_megalodon",
       "y": 270
     },
     "active=false,facing=north,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 0
     },
     "active=false,facing=east,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 90
     },
     "active=false,facing=south,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 180
     },
     "active=false,facing=west,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 270
     },
     "active=true,facing=north,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 0
     },
     "active=true,facing=east,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 90
     },
     "active=true,facing=south,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 180
     },
     "active=true,facing=west,species=38": {
-      "model": "fossil:block/egg_item_nautilus",
+      "model": "fossil:block/egg_item_megalograptus",
       "y": 270
     },
     "active=false,facing=north,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 0
     },
     "active=false,facing=east,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 90
     },
     "active=false,facing=south,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 180
     },
     "active=false,facing=west,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 270
     },
     "active=true,facing=north,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 0
     },
     "active=true,facing=east,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 90
     },
     "active=true,facing=south,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 180
     },
     "active=true,facing=west,species=39": {
-      "model": "fossil:block/egg_item_ornitholestes",
+      "model": "fossil:block/egg_item_meganeura",
       "y": 270
     },
     "active=false,facing=north,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 0
     },
     "active=false,facing=east,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 90
     },
     "active=false,facing=south,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 180
     },
     "active=false,facing=west,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 270
     },
     "active=true,facing=north,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 0
     },
     "active=true,facing=east,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 90
     },
     "active=true,facing=south,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 180
     },
     "active=true,facing=west,species=40": {
-      "model": "fossil:block/egg_item_pachycephalosaurus",
+      "model": "fossil:block/egg_item_mosasaurus",
       "y": 270
     },
     "active=false,facing=north,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 0
     },
     "active=false,facing=east,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 90
     },
     "active=false,facing=south,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 180
     },
     "active=false,facing=west,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 270
     },
     "active=true,facing=north,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 0
     },
     "active=true,facing=east,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 90
     },
     "active=true,facing=south,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 180
     },
     "active=true,facing=west,species=41": {
-      "model": "fossil:block/egg_item_pachyrhinosaurus",
+      "model": "fossil:block/egg_item_nautilus",
       "y": 270
     },
     "active=false,facing=north,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 0
     },
     "active=false,facing=east,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 90
     },
     "active=false,facing=south,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 180
     },
     "active=false,facing=west,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 270
     },
     "active=true,facing=north,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 0
     },
     "active=true,facing=east,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 90
     },
     "active=true,facing=south,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 180
     },
     "active=true,facing=west,species=42": {
-      "model": "fossil:block/egg_item_parasaurolophus",
+      "model": "fossil:block/egg_item_ornitholestes",
       "y": 270
     },
     "active=false,facing=north,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 0
     },
     "active=false,facing=east,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 90
     },
     "active=false,facing=south,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 180
     },
     "active=false,facing=west,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 270
     },
     "active=true,facing=north,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 0
     },
     "active=true,facing=east,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 90
     },
     "active=true,facing=south,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 180
     },
     "active=true,facing=west,species=43": {
-      "model": "fossil:block/egg_item_parrot",
+      "model": "fossil:block/egg_item_pachycephalosaurus",
       "y": 270
     },
     "active=false,facing=north,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 0
     },
     "active=false,facing=east,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 90
     },
     "active=false,facing=south,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 180
     },
     "active=false,facing=west,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 270
     },
     "active=true,facing=north,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 0
     },
     "active=true,facing=east,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 90
     },
     "active=true,facing=south,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 180
     },
     "active=true,facing=west,species=44": {
-      "model": "fossil:block/egg_item_phorusrhacos",
+      "model": "fossil:block/egg_item_pachyrhinosaurus",
       "y": 270
     },
     "active=false,facing=north,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 0
     },
     "active=false,facing=east,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 90
     },
     "active=false,facing=south,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 180
     },
     "active=false,facing=west,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 270
     },
     "active=true,facing=north,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 0
     },
     "active=true,facing=east,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 90
     },
     "active=true,facing=south,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 180
     },
     "active=true,facing=west,species=45": {
-      "model": "fossil:block/egg_item_plesiosaurus",
+      "model": "fossil:block/egg_item_parasaurolophus",
       "y": 270
     },
     "active=false,facing=north,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 0
     },
     "active=false,facing=east,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 90
     },
     "active=false,facing=south,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 180
     },
     "active=false,facing=west,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 270
     },
     "active=true,facing=north,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 0
     },
     "active=true,facing=east,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 90
     },
     "active=true,facing=south,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 180
     },
     "active=true,facing=west,species=46": {
-      "model": "fossil:block/egg_item_postosuchus",
+      "model": "fossil:block/egg_item_parrot",
       "y": 270
     },
     "active=false,facing=north,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 0
     },
     "active=false,facing=east,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 90
     },
     "active=false,facing=south,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 180
     },
     "active=false,facing=west,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 270
     },
     "active=true,facing=north,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 0
     },
     "active=true,facing=east,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 90
     },
     "active=true,facing=south,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 180
     },
     "active=true,facing=west,species=47": {
-      "model": "fossil:block/egg_item_protoceratops",
+      "model": "fossil:block/egg_item_phorusrhacos",
       "y": 270
     },
     "active=false,facing=north,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 0
     },
     "active=false,facing=east,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 90
     },
     "active=false,facing=south,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 180
     },
     "active=false,facing=west,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 270
     },
     "active=true,facing=north,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 0
     },
     "active=true,facing=east,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 90
     },
     "active=true,facing=south,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 180
     },
     "active=true,facing=west,species=48": {
-      "model": "fossil:block/egg_item_psittacosaurus",
+      "model": "fossil:block/egg_item_platybelodon",
       "y": 270
     },
     "active=false,facing=north,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 0
     },
     "active=false,facing=east,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 90
     },
     "active=false,facing=south,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 180
     },
     "active=false,facing=west,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 270
     },
     "active=true,facing=north,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 0
     },
     "active=true,facing=east,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 90
     },
     "active=true,facing=south,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 180
     },
     "active=true,facing=west,species=49": {
-      "model": "fossil:block/egg_item_pteranodon",
+      "model": "fossil:block/egg_item_plesiosaurus",
       "y": 270
     },
     "active=false,facing=north,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 0
     },
     "active=false,facing=east,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 90
     },
     "active=false,facing=south,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 180
     },
     "active=false,facing=west,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 270
     },
     "active=true,facing=north,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 0
     },
     "active=true,facing=east,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 90
     },
     "active=true,facing=south,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 180
     },
     "active=true,facing=west,species=50": {
-      "model": "fossil:block/egg_item_pufferfish",
+      "model": "fossil:block/egg_item_postosuchus",
       "y": 270
     },
     "active=false,facing=north,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 0
     },
     "active=false,facing=east,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 90
     },
     "active=false,facing=south,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 180
     },
     "active=false,facing=west,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 270
     },
     "active=true,facing=north,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 0
     },
     "active=true,facing=east,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 90
     },
     "active=true,facing=south,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 180
     },
     "active=true,facing=west,species=51": {
-      "model": "fossil:block/egg_item_quetzalcoatlus",
+      "model": "fossil:block/egg_item_protoceratops",
       "y": 270
     },
     "active=false,facing=north,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 0
     },
     "active=false,facing=east,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 90
     },
     "active=false,facing=south,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 180
     },
     "active=false,facing=west,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 270
     },
     "active=true,facing=north,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 0
     },
     "active=true,facing=east,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 90
     },
     "active=true,facing=south,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 180
     },
     "active=true,facing=west,species=52": {
-      "model": "fossil:block/egg_item_salmon",
+      "model": "fossil:block/egg_item_psittacosaurus",
       "y": 270
     },
     "active=false,facing=north,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 0
     },
     "active=false,facing=east,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 90
     },
     "active=false,facing=south,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 180
     },
     "active=false,facing=west,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 270
     },
     "active=true,facing=north,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 0
     },
     "active=true,facing=east,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 90
     },
     "active=true,facing=south,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 180
     },
     "active=true,facing=west,species=53": {
-      "model": "fossil:block/egg_item_sarcosuchus",
+      "model": "fossil:block/egg_item_pteranodon",
       "y": 270
     },
     "active=false,facing=north,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 0
     },
     "active=false,facing=east,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 90
     },
     "active=false,facing=south,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 180
     },
     "active=false,facing=west,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 270
     },
     "active=true,facing=north,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 0
     },
     "active=true,facing=east,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 90
     },
     "active=true,facing=south,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 180
     },
     "active=true,facing=west,species=54": {
-      "model": "fossil:block/egg_item_scotoharpes",
+      "model": "fossil:block/egg_item_pufferfish",
       "y": 270
     },
     "active=false,facing=north,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 0
     },
     "active=false,facing=east,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 90
     },
     "active=false,facing=south,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 180
     },
     "active=false,facing=west,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 270
     },
     "active=true,facing=north,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 0
     },
     "active=true,facing=east,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 90
     },
     "active=true,facing=south,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 180
     },
     "active=true,facing=west,species=55": {
-      "model": "fossil:block/egg_item_spinosaurus",
+      "model": "fossil:block/egg_item_quagga",
       "y": 270
     },
     "active=false,facing=north,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 0
     },
     "active=false,facing=east,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 90
     },
     "active=false,facing=south,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 180
     },
     "active=false,facing=west,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 270
     },
     "active=true,facing=north,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 0
     },
     "active=true,facing=east,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 90
     },
     "active=true,facing=south,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 180
     },
     "active=true,facing=west,species=56": {
-      "model": "fossil:block/egg_item_squid",
+      "model": "fossil:block/egg_item_quetzalcoatlus",
       "y": 270
     },
     "active=false,facing=north,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 0
     },
     "active=false,facing=east,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 90
     },
     "active=false,facing=south,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 180
     },
     "active=false,facing=west,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 270
     },
     "active=true,facing=north,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 0
     },
     "active=true,facing=east,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 90
     },
     "active=true,facing=south,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 180
     },
     "active=true,facing=west,species=57": {
-      "model": "fossil:block/egg_item_stegosaurus",
+      "model": "fossil:block/egg_item_salmon",
       "y": 270
     },
     "active=false,facing=north,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 0
     },
     "active=false,facing=east,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 90
     },
     "active=false,facing=south,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 180
     },
     "active=false,facing=west,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 270
     },
     "active=true,facing=north,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 0
     },
     "active=true,facing=east,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 90
     },
     "active=true,facing=south,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 180
     },
     "active=true,facing=west,species=58": {
-      "model": "fossil:block/egg_item_sturgeon",
+      "model": "fossil:block/egg_item_sarcosuchus",
       "y": 270
     },
     "active=false,facing=north,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 0
     },
     "active=false,facing=east,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 90
     },
     "active=false,facing=south,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 180
     },
     "active=false,facing=west,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 270
     },
     "active=true,facing=north,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 0
     },
     "active=true,facing=east,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 90
     },
     "active=true,facing=south,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 180
     },
     "active=true,facing=west,species=59": {
-      "model": "fossil:block/egg_item_therizinosaurus",
+      "model": "fossil:block/egg_item_scotoharpes",
       "y": 270
     },
     "active=false,facing=north,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 0
     },
     "active=false,facing=east,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 90
     },
     "active=false,facing=south,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 180
     },
     "active=false,facing=west,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 270
     },
     "active=true,facing=north,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 0
     },
     "active=true,facing=east,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 90
     },
     "active=true,facing=south,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 180
     },
     "active=true,facing=west,species=60": {
-      "model": "fossil:block/egg_item_tiktaalik",
+      "model": "fossil:block/egg_item_smilodon",
       "y": 270
     },
     "active=false,facing=north,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 0
     },
     "active=false,facing=east,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 90
     },
     "active=false,facing=south,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 180
     },
     "active=false,facing=west,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 270
     },
     "active=true,facing=north,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 0
     },
     "active=true,facing=east,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 90
     },
     "active=true,facing=south,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 180
     },
     "active=true,facing=west,species=61": {
-      "model": "fossil:block/egg_item_titanis",
+      "model": "fossil:block/egg_item_spinosaurus",
       "y": 270
     },
     "active=false,facing=north,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 0
     },
     "active=false,facing=east,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 90
     },
     "active=false,facing=south,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 180
     },
     "active=false,facing=west,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 270
     },
     "active=true,facing=north,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 0
     },
     "active=true,facing=east,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 90
     },
     "active=true,facing=south,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 180
     },
     "active=true,facing=west,species=62": {
-      "model": "fossil:block/egg_item_triceratops",
+      "model": "fossil:block/egg_item_squid",
       "y": 270
     },
     "active=false,facing=north,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 0
     },
     "active=false,facing=east,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 90
     },
     "active=false,facing=south,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 180
     },
     "active=false,facing=west,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 270
     },
     "active=true,facing=north,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 0
     },
     "active=true,facing=east,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 90
     },
     "active=true,facing=south,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 180
     },
     "active=true,facing=west,species=63": {
-      "model": "fossil:block/egg_item_tropical_fish",
+      "model": "fossil:block/egg_item_stegosaurus",
       "y": 270
     },
     "active=false,facing=north,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 0
     },
     "active=false,facing=east,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 90
     },
     "active=false,facing=south,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 180
     },
     "active=false,facing=west,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 270
     },
     "active=true,facing=north,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 0
     },
     "active=true,facing=east,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 90
     },
     "active=true,facing=south,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 180
     },
     "active=true,facing=west,species=64": {
-      "model": "fossil:block/egg_item_tyrannosaurus",
+      "model": "fossil:block/egg_item_sturgeon",
       "y": 270
     },
     "active=false,facing=north,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 0
     },
     "active=false,facing=east,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 90
     },
     "active=false,facing=south,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 180
     },
     "active=false,facing=west,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 270
     },
     "active=true,facing=north,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 0
     },
     "active=true,facing=east,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 90
     },
     "active=true,facing=south,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 180
     },
     "active=true,facing=west,species=65": {
-      "model": "fossil:block/egg_item_velociraptor",
+      "model": "fossil:block/egg_item_therizinosaurus",
       "y": 270
     },
     "active=false,facing=north,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 0
     },
     "active=false,facing=east,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 90
     },
     "active=false,facing=south,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 180
     },
     "active=false,facing=west,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 270
     },
     "active=true,facing=north,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 0
     },
     "active=true,facing=east,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 90
     },
     "active=true,facing=south,species=66": {
-      "model": "fossil:block/egg_item_walliserops",
+      "model": "fossil:block/egg_item_tiktaalik",
       "y": 180
     },
     "active=true,facing=west,species=66": {
+      "model": "fossil:block/egg_item_tiktaalik",
+      "y": 270
+    },
+    "active=false,facing=north,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 0
+    },
+    "active=false,facing=east,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 90
+    },
+    "active=false,facing=south,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 180
+    },
+    "active=false,facing=west,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 270
+    },
+    "active=true,facing=north,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 0
+    },
+    "active=true,facing=east,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 90
+    },
+    "active=true,facing=south,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 180
+    },
+    "active=true,facing=west,species=67": {
+      "model": "fossil:block/egg_item_titanis",
+      "y": 270
+    },
+    "active=false,facing=north,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 0
+    },
+    "active=false,facing=east,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 90
+    },
+    "active=false,facing=south,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 180
+    },
+    "active=false,facing=west,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 270
+    },
+    "active=true,facing=north,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 0
+    },
+    "active=true,facing=east,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 90
+    },
+    "active=true,facing=south,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 180
+    },
+    "active=true,facing=west,species=68": {
+      "model": "fossil:block/egg_item_triceratops",
+      "y": 270
+    },
+    "active=false,facing=north,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 0
+    },
+    "active=false,facing=east,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 90
+    },
+    "active=false,facing=south,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 180
+    },
+    "active=false,facing=west,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 270
+    },
+    "active=true,facing=north,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 0
+    },
+    "active=true,facing=east,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 90
+    },
+    "active=true,facing=south,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 180
+    },
+    "active=true,facing=west,species=69": {
+      "model": "fossil:block/egg_item_tropical_fish",
+      "y": 270
+    },
+    "active=false,facing=north,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 0
+    },
+    "active=false,facing=east,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 90
+    },
+    "active=false,facing=south,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 180
+    },
+    "active=false,facing=west,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 270
+    },
+    "active=true,facing=north,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 0
+    },
+    "active=true,facing=east,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 90
+    },
+    "active=true,facing=south,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 180
+    },
+    "active=true,facing=west,species=70": {
+      "model": "fossil:block/egg_item_tyrannosaurus",
+      "y": 270
+    },
+    "active=false,facing=north,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 0
+    },
+    "active=false,facing=east,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 90
+    },
+    "active=false,facing=south,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 180
+    },
+    "active=false,facing=west,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 270
+    },
+    "active=true,facing=north,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 0
+    },
+    "active=true,facing=east,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 90
+    },
+    "active=true,facing=south,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 180
+    },
+    "active=true,facing=west,species=71": {
+      "model": "fossil:block/egg_item_velociraptor",
+      "y": 270
+    },
+    "active=false,facing=north,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 0
+    },
+    "active=false,facing=east,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 90
+    },
+    "active=false,facing=south,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 180
+    },
+    "active=false,facing=west,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 270
+    },
+    "active=true,facing=north,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 0
+    },
+    "active=true,facing=east,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 90
+    },
+    "active=true,facing=south,species=72": {
+      "model": "fossil:block/egg_item_walliserops",
+      "y": 180
+    },
+    "active=true,facing=west,species=72": {
       "model": "fossil:block/egg_item_walliserops",
       "y": 270
     }

@@ -902,7 +902,12 @@
     "subtitle": "subtitle.fossil.velociraptor_death"
   },
   "alligator_gar_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "alligator_gar_hurt": {
     "sounds": [
@@ -921,7 +926,12 @@
     ]
   },
   "aquilolamna_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "aquilolamna_hurt": {
     "sounds": [
@@ -940,7 +950,12 @@
     ]
   },
   "coelacanth_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "coelacanth_hurt": {
     "sounds": [
@@ -959,7 +974,12 @@
     ]
   },
   "crassigyrinus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "crassigyrinus_hurt": {
     "sounds": [
@@ -978,7 +998,12 @@
     ]
   },
   "dimetrodon_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "dimetrodon_hurt": {
     "sounds": [
@@ -997,7 +1022,12 @@
     ]
   },
   "dimorphodon_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "dimorphodon_hurt": {
     "sounds": [
@@ -1016,7 +1046,12 @@
     ]
   },
   "diplocaulus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "diplocaulus_hurt": {
     "sounds": [
@@ -1035,7 +1070,12 @@
     ]
   },
   "gastornis_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "gastornis_hurt": {
     "sounds": [
@@ -1054,7 +1094,12 @@
     ]
   },
   "kelenken_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "kelenken_hurt": {
     "sounds": [
@@ -1073,13 +1118,26 @@
     ]
   },
   "liopleurodon_ambient": {
-    "sounds": []
+    "sounds": [
+      "fossil:prehistoric/mosasaurus_ambient1",
+      "fossil:prehistoric/mosasaurus_ambient2"
+    ],
+    "subtitle": "subtitle.fossil.liopleurodon_ambient"
   },
   "mosasaurus_ambient": {
-    "sounds": []
+    "sounds": [
+      "fossil:prehistoric/mosasaurus_ambient1",
+      "fossil:prehistoric/mosasaurus_ambient2"
+    ],
+    "subtitle": "subtitle.fossil.mosasaurus_ambient"
   },
   "nautilus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "nautilus_hurt": {
     "sounds": [
@@ -1098,7 +1156,12 @@
     ]
   },
   "pachyrhinosaurus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "pachyrhinosaurus_hurt": {
     "sounds": [
@@ -1117,7 +1180,12 @@
     ]
   },
   "phorusrhacos_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "phorusrhacos_hurt": {
     "sounds": [
@@ -1136,10 +1204,18 @@
     ]
   },
   "plesiosaurus_ambient": {
-    "sounds": []
+    "sounds": [
+      "fossil:prehistoric/plesiosaurus_ambient"
+    ],
+    "subtitle": "subtitle.fossil.plesiosaurus_ambient"
   },
   "postosuchus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "postosuchus_hurt": {
     "sounds": [
@@ -1158,7 +1234,12 @@
     ]
   },
   "protoceratops_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "protoceratops_hurt": {
     "sounds": [
@@ -1177,7 +1258,12 @@
     ]
   },
   "psittacosaurus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "psittacosaurus_hurt": {
     "sounds": [
@@ -1196,7 +1282,12 @@
     ]
   },
   "quetzalcoatlus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "quetzalcoatlus_hurt": {
     "sounds": [
@@ -1215,7 +1306,12 @@
     ]
   },
   "sturgeon_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
   },
   "sturgeon_hurt": {
     "sounds": [
@@ -1234,7 +1330,12 @@
     ]
   },
   "titanis_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "titanis_hurt": {
     "sounds": [
@@ -1253,7 +1354,12 @@
     ]
   },
   "dicranurus_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "dicranurus_hurt": {
     "sounds": [
@@ -1272,7 +1378,12 @@
     ]
   },
   "lonchodomas_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "lonchodomas_hurt": {
     "sounds": [
@@ -1291,7 +1402,12 @@
     ]
   },
   "scotoharpes_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "scotoharpes_hurt": {
     "sounds": [
@@ -1310,7 +1426,12 @@
     ]
   },
   "walliserops_ambient": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
   },
   "walliserops_hurt": {
     "sounds": [

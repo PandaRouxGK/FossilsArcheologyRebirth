@@ -25,6 +25,7 @@ public final class MachineBlockEntity extends BaseContainerBlockEntity implement
     private int remaining, duration;
     private boolean eggStarted;
     private String species = "dodo";
+    private java.util.UUID owner;
     public final ContainerData data = new ContainerData() {
         public int get(int index) { return switch (index) { case 0 -> remaining; case 1 -> duration; default -> (int)energy.amount; }; }
         public void set(int index, int value) { if (index == 0) remaining = value; else if (index == 1) duration = value; else energy.amount = value; }
@@ -33,6 +34,8 @@ public final class MachineBlockEntity extends BaseContainerBlockEntity implement
     public MachineBlockEntity(BlockPos pos, BlockState state) { super(ModContent.MACHINE, pos, state); }
     public String kind() { return BuiltInRegistries.BLOCK.getKey(getBlockState().getBlock()).getPath(); }
     public void setSpecies(String value) { if (NativeItems.animalType(value) != null) { species = value; setChanged(); } }
+    public void setOwner(java.util.UUID value) { owner = value; setChanged(); }
+    public java.util.UUID owner() { return owner; }
     public void interact(Player player, ItemStack held) {
         if (getBlockState().is(ModContent.DODO_EGG)) {
             if (player instanceof ServerPlayer server) server.sendSystemMessage(Component.literal(species.replace('_', ' ') + " • " + Math.max(1, remaining / 20) + "s incubation; aquatic species require water above"), true);
@@ -114,8 +117,13 @@ public final class MachineBlockEntity extends BaseContainerBlockEntity implement
         Mob animal = type.create(level, EntitySpawnReason.TRIGGERED);
         if (animal == null) return;
         if (animal instanceof AgeableMob baby) baby.setBaby(true);
+        if (owner != null) {
+            if (animal instanceof NativeAnimal nativeAnimal) nativeAnimal.claimFromEgg(owner);
+            else if (animal instanceof NativeQuagga quagga) quagga.claimFromEgg(owner);
+        }
         animal.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5);
         if (level.noCollision(animal) && level.addFreshEntity(animal)) {
+            if (owner != null && (animal instanceof NativeAnimal || animal instanceof NativeQuagga)) level.broadcastEntityEvent(animal, (byte) 7);
             level.removeBlock(pos, false);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, animal.getX(), animal.getY() + .5, animal.getZ(), 15, .3, .3, .3, .05);
         } else remaining = 20;
@@ -131,6 +139,7 @@ public final class MachineBlockEntity extends BaseContainerBlockEntity implement
         output.store("ConsumedFuel", ItemStack.OPTIONAL_CODEC, consumedFuel);
         output.putLong("Energy", energy.amount); output.putInt("Remaining", remaining); output.putInt("Duration", duration);
         output.putBoolean("EggStarted", eggStarted); output.putString("Species", species);
+        if (owner != null) output.putString("Owner", owner.toString());
     }
     @Override protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input); ContainerHelper.loadAllItems(input, items);
@@ -139,6 +148,8 @@ public final class MachineBlockEntity extends BaseContainerBlockEntity implement
         consumedFuel = input.read("ConsumedFuel", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
         remaining = Math.max(0, input.getIntOr("Remaining", 0)); duration = Math.max(remaining, input.getIntOr("Duration", 0));
         eggStarted = input.getBooleanOr("EggStarted", false); species = input.getStringOr("Species", "dodo");
+        try { String value = input.getStringOr("Owner", ""); owner = value.isEmpty() ? null : java.util.UUID.fromString(value); }
+        catch (IllegalArgumentException ignored) { owner = null; }
         energy.amount = Math.clamp(input.getLongOr("Energy", 0), 0, energy.getCapacity());
     }
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
