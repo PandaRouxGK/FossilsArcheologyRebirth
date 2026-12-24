@@ -56,11 +56,21 @@ New predators start at 70 hunger so they can demonstrate hunting immediately. Th
 
 Use chicken essence to accelerate juvenile growth; stunted essence pauses it. A water bucket captures eligible small aquatic animals and preserves their care/age state.
 
-### Bred offspring ownership
+### Egg and offspring ownership
 
-Vanilla tameable animals that copy ownership (wolf, cat) set the baby's owner to the breeding parent's owner in `getBreedOffspring`, and mark the baby tame when it appears. Vanilla animals that do not use owner-based taming (cows, horses and other horses) leave the baby untamed.
+Eggs store an owner UUID in their incubator block entity (`Owner`). `IncubationItem.placeBlock` records the player who placed the egg. A fertilised egg laid through breeding gets the owner of the first parent, or of the partner when the first parent has no owner. Eggs created without an owner, for example by `/setblock` or after removing `Owner`, stay ownerless.
 
-In this port, `NativeAnimal.spawnChildFromBreeding` places the species' fertilised incubation egg, and `MachineBlockEntity.incubate` creates the juvenile without an owner. A hatchling is therefore always wild, even when both parents are owned; ownership is not inherited. Any player can tame the wild juvenile with the usual food feeds (two feeds for a juvenile). The first player to reach the trust threshold becomes its owner, and later feeding does not change that owner. Food interactions on an owned animal do not check the owner, so other players can still feed it and trigger love. Bucket capture, commands, saddles, riding and exhibit assembly require the owner. Quaggas keep horse-style untamed offspring. This behavior is unchanged pending a design decision.
+When an egg hatches, `MachineBlockEntity.incubate` creates a juvenile and calls `NativeAnimal.claimFromEgg` or `NativeQuagga.claimFromEgg` with the egg's owner. The hatchling then belongs to that owner, with trust 2, command 1 and persistence enabled. An egg without an owner produces a wild juvenile with no owner. Quaggas use the same egg-owner rule while keeping Minecraft's horse behavior for riding and breeding.
+
+Food interactions on an owned animal do not check the owner, so any other player can feed a juvenile, raise its hunger and mood, and trigger love without taking ownership. For a wild juvenile, the first player to reach the trust threshold becomes its owner, and later feeding by anyone does not change that owner. Bucket capture, commands, saddles, riding and exhibit assembly still require the owner.
+
+Juvenile prehistoric animals render at half the adult size through GeckoLib: `FossilClient.AnimalRenderer.scaleModelForRender` multiplies the model width and height by `LivingEntityRenderState.ageScale` (0.5 for a baby). A dedicated-server check confirmed a hatched mammoth next to an adult at half height; see `screenshots/baby-half-size-f3.png`.
+
+### Mammal eggs and ambient sounds
+
+Six prehistoric mammals now have placeable egg items and culture recipes: elasmotherium, mammoth, megaloceros, platybelodon, quagga and smilodon. Their six obsolete `syringe_*` items were removed, the culture recipes output `egg_item_<species>`, and the new items are listed in `fossil:dino_eggs` (`all_eggs` and `filter_eggs` follow from it). `fossil:embryos` retains only the vanilla-animal syringes.
+
+Every `*_ambient` sound event has a real sound entry. Mosasaurus uses its own ambient clips, plesiosaurus uses its own ambient clip, liopleurodon reuses the mosasaurus ambient clips, and the remaining 22 formerly empty events use the same vanilla cod or chicken ambient sound already used by that species' hurt and death events. No empty `*_ambient` sound list remains in `sounds.json`.
 
 Use a species skull on the ground to place an exhibit. Add matching arm, foot, leg, rib, skull, tail, unique and vertebra bones. Duplicate groups are rejected. Empty-hand interaction cycles three poses; attacking your exhibit returns its assembled bones. Displayed anatomy is grouped approximately across different models.
 
@@ -78,6 +88,6 @@ Native stairs, doors, beds, spears, armor, jukebox songs and barrel inventories 
 
 The focused client check covers actual land wandering, swimming, flight, owner following, Stay, autonomous land/fish hunting and eating, proactive fleeing, defensive herbivore retaliation, owner combat assistance, conspecific protection and escaped-prey abandonment. It additionally checks grounded Quetzalcoatlus takeoff and client flight-animation progression, sustained aquatic cruising, T. rex/Megalodon hunting and aggression toward Survival players, amphibious swimming/land pursuit, and rider priority over autonomous goals. It also covers native aquatic spawning in controlled swamp/river/ocean habitats, a normal generated world, ownership/save state, skeleton assembly, capture, native loot, template inventories, villager trades, machine processing/screens/automation, volcano placement and the Anu reward gate/portal return. It does not establish every species' combat, rendering or riding quality, long-session stability, distribution balance, or compatibility with every modpack.
 
-A dedicated-server pass with one connected client checked animal spawn syncing, breeding into a fertilised egg, incubation and juvenile hatching/taming, loot drops, and carnivore and defensive attacks. Two-player ownership checks and broad dedicated-server gameplay still need testing. The server operator must accept Minecraft's EULA; no acceptance is written automatically.
+A dedicated-server pass with one connected client checked animal spawn syncing, breeding into a fertilised egg, incubation and juvenile hatching/taming, loot drops, and carnivore and defensive attacks. A two-client dedicated-server pass additionally checked egg-owner and hatchling ownership, an ownerless egg hatching a wild juvenile, feeding and love by a non-owner without ownership transfer, half-size juvenile rendering, and hatching all six new mammal eggs. Broad dedicated-server gameplay still needs testing. The server operator must accept Minecraft's EULA; no acceptance is written automatically.
 
 Build/check: `.\gradlew.bat build`. Client smoke: `.\gradlew.bat runClientGameTest`. Data audit: `python tools/audit_content.py`. The audit checks references and acquisition sources, not full survival reachability or balance.
